@@ -1,0 +1,50 @@
+@host = http://localhost:5235
+
+### 1. Create an employee
+POST {{host}}/api/employees
+Content-Type: application/json
+
+{
+    "name":"Ravi Kumar",
+    "email": "ravi@example.com",
+    "department":"Engineering",
+    "designation":"Developer",
+    "salary":55000,
+    "joinDate": "2026-01-15"
+}
+
+### 2. List all employees
+GET {{host}}/api/employees
+
+### 3. Get one employee
+GET {{host}}/api/employees/1
+
+### 4. Update employee 1
+PUT {{host}}/api/employees/1
+Content-Type: application/json
+
+{
+    "id":1,
+    "name":"Ravi Kumar",
+    "email": "ravi@example.com",
+    "department": "Engineering",
+    "designation": "Senior Developer",
+    "salary":70000,
+    "joinDate":"2026-01-15"
+}
+
+### 5. Delete employee 1
+DELETE {{host}}/api/employees/1
+
+### 6. Validation test (should return 400)
+POST {{host}}/api/employees
+Content-Type: application/json
+
+{
+    "name":"",
+    "email":"not-an-email",
+    "department":"Engineering",
+    "designation":"Developer",
+    "salary":-5,
+    "joinDate":"2026-01-15"
+}
